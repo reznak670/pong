@@ -89,6 +89,10 @@ Haqiqatan ham, shu zahotiyoq burchakda ilgari yo’qdek tuyulgan printer g’ong
 
 * Dinamik xotiradan foydalanish taqiqlanadi.
 
+* Ko'rsatkichlardan foydalanish taqiqlanadi.
+
+* Faqat standart kutubxonalardan foydalanish mumkin. Istisno: bonus bo'limida `ncurses`.
+
 * Massivlardan foydalanish taqiqlanadi
 
 > O'yinni ishlab chiqishda E. Deykstra strukturi dasturlash tamoyillariga to'liq amal qiling. 

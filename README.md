@@ -85,7 +85,7 @@ so far and the standard library.***
 
 ## Important notes:
 
-* The game must be written in C, have a structured style, and run from the terminal; 
+* The game must be written in C, have a structured style, and run from the terminal.
   
 * Your source code will be tested by the static analyzer `cppcheck`, as well as the style linter `clang-format`. 
   
@@ -99,7 +99,7 @@ so far and the standard library.***
 
 * Only standard libraries can be used. Exception: `ncurses` in the bonus section.
 
-* It is forbidden to use arrays
+* It is forbidden to use arrays.
 
 > When developing the game, follow 
 the principles of structured programming of E. Dijkstra.

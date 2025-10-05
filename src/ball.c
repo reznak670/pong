@@ -50,6 +50,15 @@ void init_ball(Ball *ball) {
     ball->active = 1;
 }
 
+// Сброс мяча в исходное положение
+void reset_ball(Ball *ball) {
+    ball->x = WIDTH / 2;
+    ball->y = HEIGHT / 2;
+    ball->dx = (rand() % 2 == 0) ? 1 : -1;  // случайное направление по X
+    ball->dy = (rand() % 2 == 0) ? 1 : -1;  // случайное направление по Y
+    ball->active = 1;
+}
+
 // Движение мяча
 void move_ball(Ball *ball) {
     if (!ball->active) return;
@@ -63,9 +72,10 @@ void move_ball(Ball *ball) {
         ball->dy = -ball->dy; // отражение по вертикали
     }
     
-    // Столкновение с левой и правой границами
+    // Столкновение с левой и правой границами - сброс мяча
     if (ball->x <= 0 || ball->x >= WIDTH - 1) {
-        ball->active = 0; // деактивация мяча
+        reset_ball(ball); // сброс мяча в центр
+        return;
     }
 }
 
@@ -156,16 +166,12 @@ int main() {
     init_ball(&ball);
     
     // Игровой цикл
-    while (ball.active) {
+    while (1) {
         clear_screen();
         move_ball(&ball);
         draw_field(&left_paddle, &right_paddle, &ball);
         usleep(100000); // задержка 100мс
     }
-    
-    // Финальный кадр
-    clear_screen();
-    draw_field(&left_paddle, &right_paddle, &ball);
     
     return 0;
 }

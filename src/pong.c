@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <unistd.h>
-
 #define WIDTH 80
 #define HEIGHT 25
 #define PADDLE_HEIGHT 3
@@ -23,9 +22,7 @@ int score_left = 0;
 int score_right = 0;
 
 // Функция для очистки экрана (замена system("clear"))
-void clear_screen() {
-    write(STDOUT_FILENO, "\033[2J\033[H", 7);
-}
+void clear_screen() { write(STDOUT_FILENO, "\033[2J\033[H", 7); }
 
 // Инициализация игры
 void init_game() {
@@ -34,7 +31,7 @@ void init_game() {
     ball.y = HEIGHT / 2;
     ball.dx = 1;
     ball.dy = 1;
-    
+
     // Инициализация ракеток
     left_paddle.y = HEIGHT / 2 - PADDLE_HEIGHT / 2;
     right_paddle.y = HEIGHT / 2 - PADDLE_HEIGHT / 2;
@@ -43,17 +40,17 @@ void init_game() {
 // Отрисовка игрового поля
 void draw() {
     clear_screen();
-    
+
     // Верхняя граница
     for (int i = 0; i < WIDTH + 2; i++) {
         printf("#");
     }
     printf("\n");
-    
+
     // Игровое поле
     for (int y = 0; y < HEIGHT; y++) {
-        printf("#"); // Левая граница
-        
+        printf("#");  // Левая граница
+
         for (int x = 0; x < WIDTH; x++) {
             // Отрисовка мяча
             if (x == ball.x && y == ball.y) {
@@ -72,16 +69,16 @@ void draw() {
                 printf(" ");
             }
         }
-        
-        printf("#\n"); // Правая граница
+
+        printf("#\n");  // Правая граница
     }
-    
+
     // Нижняя граница
     for (int i = 0; i < WIDTH + 2; i++) {
         printf("#");
     }
     printf("\n");
-    
+
     // Счет и управление
     printf("Счет: Левый %d - %d Правый\n", score_left, score_right);
     printf("Управление: A-влево вверх, Z-влево вниз, K-вправо вверх, M-вправо вниз, Q-выход\n");
@@ -95,14 +92,13 @@ void process_input() {
     // Считываем символ новой строки после ENTER, если есть
     int ch;
     while ((ch = getchar()) != '\n' && ch != EOF);
-    
+
     // Обработка движения левой ракетки
     if (c == 'a' || c == 'A') {
         if (left_paddle.y > 0) {
             left_paddle.y--;
         }
-    }
-    else if (c == 'z' || c == 'Z') {
+    } else if (c == 'z' || c == 'Z') {
         if (left_paddle.y < HEIGHT - PADDLE_HEIGHT) {
             left_paddle.y++;
         }
@@ -112,8 +108,7 @@ void process_input() {
         if (right_paddle.y > 0) {
             right_paddle.y--;
         }
-    }
-    else if (c == 'm' || c == 'M') {
+    } else if (c == 'm' || c == 'M') {
         if (right_paddle.y < HEIGHT - PADDLE_HEIGHT) {
             right_paddle.y++;
         }
@@ -129,26 +124,22 @@ void update() {
     // Движение мяча
     ball.x += ball.dx;
     ball.y += ball.dy;
-    
+
     // Отскок от верхней и нижней границ
     if (ball.y <= 0 || ball.y >= HEIGHT - 1) {
         ball.dy = -ball.dy;
     }
-    
+
     // Проверка столкновения с левой ракеткой
-    if (ball.x == 1 && 
-        ball.y >= left_paddle.y && 
-        ball.y < left_paddle.y + PADDLE_HEIGHT) {
+    if (ball.x == 1 && ball.y >= left_paddle.y && ball.y < left_paddle.y + PADDLE_HEIGHT) {
         ball.dx = 1;
     }
-    
+
     // Проверка столкновения с правой ракеткой
-    if (ball.x == WIDTH - 2 && 
-        ball.y >= right_paddle.y && 
-        ball.y < right_paddle.y + PADDLE_HEIGHT) {
+    if (ball.x == WIDTH - 2 && ball.y >= right_paddle.y && ball.y < right_paddle.y + PADDLE_HEIGHT) {
         ball.dx = -1;
     }
-    
+
     // Проверка гола (мяч вышел за левую границу)
     if (ball.x < 0) {
         score_right++;
@@ -157,7 +148,7 @@ void update() {
         ball.y = HEIGHT / 2;
         ball.dx = 1;
     }
-    
+
     // Проверка гола (мяч вышел за правую границу)
     if (ball.x >= WIDTH) {
         score_left++;
@@ -166,7 +157,7 @@ void update() {
         ball.y = HEIGHT / 2;
         ball.dx = -1;
     }
-    
+
     // Проверка конца игры (до 21 очка)
     if (score_left >= 21 || score_right >= 21) {
         game_over = 1;
@@ -179,15 +170,15 @@ int main() {
     printf("После ввода команды и нажатия ENTER мячик и ракетки сдвинутся на один шаг.\n");
     printf("Нажмите ENTER для начала...\n");
     getchar();
-    
+
     init_game();
-    
+
     while (!game_over) {
         draw();
         process_input();
         update();
     }
-    
+
     // Финальное сообщение
     clear_screen();
     printf("Игра окончена!\n");
@@ -197,6 +188,6 @@ int main() {
     } else {
         printf("Победил правый игрок!\n");
     }
-    
+
     return 0;
 }

@@ -1,6 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <termios.h>
 #include <unistd.h>
 
 #define WIDTH 80
@@ -24,20 +22,9 @@ int game_over = 0;
 int score_left = 0;
 int score_right = 0;
 
-// Функция для настройки терминала
-void setup_terminal() {
-    struct termios term;
-    tcgetattr(STDIN_FILENO, &term);
-    term.c_lflag &= ~(ICANON | ECHO);
-    tcsetattr(STDIN_FILENO, TCSANOW, &term);
-}
-
-// Функция для восстановления терминала
-void restore_terminal() {
-    struct termios term;
-    tcgetattr(STDIN_FILENO, &term);
-    term.c_lflag |= (ICANON | ECHO);
-    tcsetattr(STDIN_FILENO, TCSANOW, &term);
+// Функция для очистки экрана (замена system("clear"))
+void clear_screen() {
+    write(STDOUT_FILENO, "\033[2J\033[H", 7);
 }
 
 // Инициализация игры
@@ -55,7 +42,7 @@ void init_game() {
 
 // Отрисовка игрового поля
 void draw() {
-    system("clear");
+    clear_screen();
     
     // Верхняя граница
     for (int i = 0; i < WIDTH + 2; i++) {
@@ -99,12 +86,15 @@ void draw() {
     printf("Счет: Левый %d - %d Правый\n", score_left, score_right);
     printf("Управление: A-влево вверх, Z-влево вниз, K-вправо вверх, M-вправо вниз, Q-выход\n");
     printf("Введите команду и нажмите ENTER: ");
+    fflush(stdout);
 }
 
 // Обработка ввода пользователя
 void process_input() {
     char c = getchar();
-    getchar(); // Считываем символ новой строки после ENTER
+    // Считываем символ новой строки после ENTER, если есть
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF);
     
     // Обработка движения левой ракетки
     if (c == 'a' || c == 'A') {
@@ -184,13 +174,13 @@ void update() {
 }
 
 int main() {
-    setup_terminal();
-    init_game();
-    
+    // Упрощенная настройка терминала (без termios)
     printf("Добро пожаловать в пошаговый Пинг-Понг!\n");
     printf("После ввода команды и нажатия ENTER мячик и ракетки сдвинутся на один шаг.\n");
     printf("Нажмите ENTER для начала...\n");
     getchar();
+    
+    init_game();
     
     while (!game_over) {
         draw();
@@ -199,7 +189,7 @@ int main() {
     }
     
     // Финальное сообщение
-    system("clear");
+    clear_screen();
     printf("Игра окончена!\n");
     printf("Финальный счет: Левый %d - %d Правый\n", score_left, score_right);
     if (score_left > score_right) {
@@ -208,6 +198,5 @@ int main() {
         printf("Победил правый игрок!\n");
     }
     
-    restore_terminal();
     return 0;
 }
